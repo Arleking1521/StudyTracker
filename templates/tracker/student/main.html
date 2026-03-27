@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+{% for key, groups in posts.items %}
+    {% if key == 'current' and groups %}
+        <h2>Текущее обучение:</h2>
+    {% elif key == 'rejected' and groups %}
+        <h2>Брошенное обучение:</h2>
+    {% elif key == 'completed' and groups %}
+        <h2>Завершенное обучение:</h2>
+    {% endif %}
+    {% for g in groups %}
+        <div class="group-card" style="width: 300px; height: 300px;">
+            {% if g.course.logo %}
+                <img src="{{g.course.logo.url}}" alt="{{g.course.title}}" width="100%">
+            {% elif not g.course.logo %}
+                <img src="{% static "default_logo/logo.jpg" %}" alt="{{g.course.title}}" width="100%">
+            {% endif %}
+            
+            <div class="card-info">
+                <h3>{{g.course.title}}</h3>
+                <p>{{g.group.title}}</p>
+                <p>{{g.course.teacher.first_name}} {{g.course.teacher.last_name}}</p>
+            </div>
+        </div>
+        {% endfor %}
+{% endfor %}
+
+
+
+
+
+{% endblock %}

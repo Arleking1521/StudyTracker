@@ -1,0 +1,42 @@
+{% load static i18n %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    
+    <header>
+        <a href="#">
+            <h1>TaskTrecker</h1>
+        </a>
+
+        <div>
+            {% if user.is_authenticated %}
+                <p>{{user.username}}</p>
+                <a href="{% url 'logout' %}">
+                    <button>{% trans 'Выйти' %}</button>
+                </a>    
+            {% else %}
+                <a href="{% url 'registr' %}">
+                    <button>{% trans 'Регистрация' %}</button>
+                </a>  
+                <a href="{% url 'login' %}">
+                    <button>{% trans 'Войти' %}</button>
+                </a>  
+            {% endif %}
+        </div>
+    </header>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+    <footer></footer>
+
+</body>
+</html>
