@@ -4,6 +4,11 @@ from django.contrib.auth.decorators import login_required
 
 # Create your views here.
 
+def home(request):
+    if request.user.is_authenticated:
+        return render(request, 'dashboard.html')
+    return render(request, 'index.html')
+
 @login_required(login_url='login')
 def invite_page(request):
     if request.method == 'POST':
